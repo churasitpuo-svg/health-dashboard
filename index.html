@@ -1,367 +1,452 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="th">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2685.7">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Health Dashboard</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #10b981;
+      --sleep: #6366f1;
+      --water: #0ea5e9;
+      --warn: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans Thai", sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      padding: 24px 16px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      gap: 12px;
+    }
+
+    .header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .header p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .profile-badge {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-main);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+
+    .kpi-title {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kpi-value {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .status-good { color: var(--primary); font-weight: 500; }
+    .status-warn { color: var(--warn); font-weight: 500; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .legend {
+      display: flex;
+      gap: 16px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .chart-wrapper {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    svg.trend-chart {
+      width: 100%;
+      min-width: 600px;
+      height: auto;
+      display: block;
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    th {
+      color: var(--text-muted);
+      font-weight: 500;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background-color: #f8fafc;
+    }
+
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .badge-active {
+      background-color: #dcfce7;
+      color: #166534;
+    }
+
+    .badge-rest {
+      background-color: #f1f5f9;
+      color: #475569;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
   </style>
 </head>
 <body>
-<p class="p1">&lt;!DOCTYPE html&gt;</p>
-<p class="p1">&lt;html lang="th"&gt;</p>
-<p class="p1">&lt;head&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Health Tracker Dashboard&lt;/title&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;link href="https://googleapis.com" rel="stylesheet"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://jsdelivr.net"&gt;&lt;/script&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>:root {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--bg-color: #f8fafc;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--card-bg: #ffffff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--text-main: #1e293b;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--text-muted: #64748b;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--primary: #0ea5e9;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--secondary: #6366f1;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--success: #10b981;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--border: #e2e8f0;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>* {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-sizing: border-box;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: 'Prompt', sans-serif;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>body {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--bg-color);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-main);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 2rem 1rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>line-height: 1.6;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.container {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>max-width: 1000px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 0 auto;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Header */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>header {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 1rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 2rem;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>header h1 {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.5rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>header p {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-muted);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.95rem;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.badge-profile {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #e0f2fe;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #0369a1;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 0.5rem 1rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.9rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 500;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* KPI Grid */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.kpi-grid {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: grid;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 1.25rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 2rem;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--card-bg);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 1.5rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.kpi-title {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.875rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-muted);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 0.5rem;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.kpi-value {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.75rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-main);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.kpi-sub {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.8rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-muted);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 0.25rem;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Main Content Grid */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.content-grid {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: grid;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>grid-template-columns: 1fr;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 1.5rem;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.section-title {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.1rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 1rem;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Chart Container */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.chart-wrapper {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>position: relative;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 300px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Table */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.table-responsive {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>overflow-x: auto;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>table {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-collapse: collapse;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-align: left;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>th {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.85rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 500;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-muted);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 0.75rem 1rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-bottom: 1px solid var(--border);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-color: #f1f5f9;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>td {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 0.875rem 1rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-bottom: 1px solid var(--border);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.95rem;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>tr:last-child td {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-bottom: none;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.status-pill {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: inline-block;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 0.25rem 0.75rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.8rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 500;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.status-active {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #dcfce7;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #15803d;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.status-rest {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #f1f5f9;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #475569;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
-<p class="p1">&lt;/head&gt;</p>
-<p class="p1">&lt;body&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="container"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Header --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;header&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h1&gt;แดชบอร์ดสรุปสุขภาพส่วนตัว&lt;/h1&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;ข้อมูลบันทึกประจำวันที่ 7 ก.ย. – 12 ก.ย. (6 วัน)&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="badge-profile"&gt;น้ำหนักตัว: 115 กก. | เป้าหมาย: 5 วัน/สัปดาห์&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- 4 KPI Cards --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="kpi-grid"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="kpi-title"&gt;จำนวนวันออกกำลังกาย&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="kpi-value"&gt;4 &lt;span style="font-size: 1rem; font-weight: 400;"&gt;วัน&lt;/span&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="kpi-sub"&gt;เป้าหมาย 5 วัน/สัปดาห์ (ขาด 1 วัน)&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="kpi-title"&gt;เวลาออกกำลังกายรวม&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="kpi-value"&gt;165 &lt;span style="font-size: 1rem; font-weight: 400;"&gt;นาที&lt;/span&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="kpi-sub"&gt;เทียบเท่า 2 ชม. 45 นาที (เกณฑ์ ≥ 150 นาที)&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="kpi-title"&gt;ชั่วโมงนอนเฉลี่ย&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="kpi-value"&gt;7.03 &lt;span style="font-size: 1rem; font-weight: 400;"&gt;ชม./วัน&lt;/span&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="kpi-sub"&gt;เกณฑ์มาตรฐาน 7–9 ชม./วัน&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="kpi-title"&gt;ปริมาณน้ำดื่มเฉลี่ย&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="kpi-value"&gt;1.77 &lt;span style="font-size: 1rem; font-weight: 400;"&gt;ลิตร/วัน&lt;/span&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="kpi-sub"&gt;แนะนำ ~3.5–3.8 ลิตร สำหรับน้ำหนัก 115 กก.&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Charts &amp; Table --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="content-grid"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Trend Chart --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;section class="card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 class="section-title"&gt;แนวโน้มชั่วโมงการนอนและปริมาณน้ำดื่ม&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="chart-wrapper"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;canvas id="healthChart"&gt;&lt;/canvas&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Activity Log --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;section class="card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 class="section-title"&gt;รายการกิจกรรมแต่ละวัน&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="table-responsive"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;table&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;thead&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;th&gt;วันที่&lt;/th&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;th&gt;การออกกำลังกาย&lt;/th&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;th&gt;ระยะเวลา&lt;/th&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;th&gt;การนอน&lt;/th&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;th&gt;ดื่มน้ำ&lt;/th&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/thead&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;tbody&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;td&gt;7 ก.ย. (จันทร์)&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;td&gt;&lt;span class="status-pill status-active"&gt;วิ่ง&lt;/span&gt;&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;td&gt;30 นาที&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;td&gt;7.2 ชม.&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;td&gt;1.8 ลิตร&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;td&gt;8 ก.ย. (อังคาร)&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;td&gt;&lt;span class="status-pill status-active"&gt;ปั่นจักรยาน&lt;/span&gt;&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;td&gt;45 นาที&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;td&gt;6.5 ชม.&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;td&gt;1.5 ลิตร&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;td&gt;9 ก.ย. (พุธ)&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;td&gt;&lt;span class="status-pill status-rest"&gt;พัก / ไม่ออกกำลังกาย&lt;/span&gt;&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;td&gt;-&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;td&gt;6.5 ชม.&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;td&gt;1.5 ลิตร&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;td&gt;10 ก.ย. (พฤหัสบดี)&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;td&gt;&lt;span class="status-pill status-rest"&gt;พัก / ไม่ออกกำลังกาย&lt;/span&gt;&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;td&gt;-&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;td&gt;6.5 ชม.&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;td&gt;1.8 ลิตร&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;td&gt;11 ก.ย. (ศุกร์)&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;td&gt;&lt;span class="status-pill status-active"&gt;ปั่นจักรยาน&lt;/span&gt;&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;td&gt;45 นาที&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;td&gt;8.0 ชม.&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;td&gt;2.5 ลิตร&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;td&gt;12 ก.ย. (เสาร์)&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;td&gt;&lt;span class="status-pill status-active"&gt;ปั่นจักรยาน&lt;/span&gt;&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;td&gt;45 นาที&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;td&gt;7.5 ชม.&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;td&gt;1.5 ลิตร&lt;/td&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;/tr&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/tbody&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/table&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/section&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const ctx = document.getElementById('healthChart').getContext('2d');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>new Chart(ctx, {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>type: 'line',</p>
-<p class="p1"><span class="Apple-converted-space">      </span>data: {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>labels: ['7 ก.ย. (จ.)', '8 ก.ย. (อ.)', '9 ก.ย. (พ.)', '10 ก.ย. (พฤ.)', '11 ก.ย. (ศ.)', '12 ก.ย. (ส.)'],</p>
-<p class="p1"><span class="Apple-converted-space">        </span>datasets: [</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{</p>
-<p class="p1"><span class="Apple-converted-space">            </span>label: 'ชั่วโมงนอน (ชม.)',</p>
-<p class="p1"><span class="Apple-converted-space">            </span>data: [7.2, 6.5, 6.5, 6.5, 8.0, 7.5],</p>
-<p class="p1"><span class="Apple-converted-space">            </span>borderColor: '#6366f1',</p>
-<p class="p1"><span class="Apple-converted-space">            </span>backgroundColor: 'rgba(99, 102, 241, 0.1)',</p>
-<p class="p1"><span class="Apple-converted-space">            </span>borderWidth: 2.5,</p>
-<p class="p1"><span class="Apple-converted-space">            </span>tension: 0.3,</p>
-<p class="p1"><span class="Apple-converted-space">            </span>fill: true,</p>
-<p class="p1"><span class="Apple-converted-space">            </span>yAxisID: 'ySleep'</p>
-<p class="p1"><span class="Apple-converted-space">          </span>},</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{</p>
-<p class="p1"><span class="Apple-converted-space">            </span>label: 'ปริมาณน้ำดื่ม (ลิตร)',</p>
-<p class="p1"><span class="Apple-converted-space">            </span>data: [1.8, 1.5, 1.5, 1.8, 2.5, 1.5],</p>
-<p class="p1"><span class="Apple-converted-space">            </span>borderColor: '#0ea5e9',</p>
-<p class="p1"><span class="Apple-converted-space">            </span>backgroundColor: 'rgba(14, 165, 233, 0.1)',</p>
-<p class="p1"><span class="Apple-converted-space">            </span>borderWidth: 2.5,</p>
-<p class="p1"><span class="Apple-converted-space">            </span>tension: 0.3,</p>
-<p class="p1"><span class="Apple-converted-space">            </span>fill: true,</p>
-<p class="p1"><span class="Apple-converted-space">            </span>yAxisID: 'yWater'</p>
-<p class="p1"><span class="Apple-converted-space">          </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>]</p>
-<p class="p1"><span class="Apple-converted-space">      </span>},</p>
-<p class="p1"><span class="Apple-converted-space">      </span>options: {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>responsive: true,</p>
-<p class="p1"><span class="Apple-converted-space">        </span>maintainAspectRatio: false,</p>
-<p class="p1"><span class="Apple-converted-space">        </span>interaction: {</p>
-<p class="p1"><span class="Apple-converted-space">          </span>mode: 'index',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>intersect: false,</p>
-<p class="p1"><span class="Apple-converted-space">        </span>},</p>
-<p class="p1"><span class="Apple-converted-space">        </span>plugins: {</p>
-<p class="p1"><span class="Apple-converted-space">          </span>legend: {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>position: 'top',</p>
-<p class="p1"><span class="Apple-converted-space">            </span>labels: { usePointStyle: true, padding: 20 }</p>
-<p class="p1"><span class="Apple-converted-space">          </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>},</p>
-<p class="p1"><span class="Apple-converted-space">        </span>scales: {</p>
-<p class="p1"><span class="Apple-converted-space">          </span>ySleep: {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>type: 'linear',</p>
-<p class="p1"><span class="Apple-converted-space">            </span>display: true,</p>
-<p class="p1"><span class="Apple-converted-space">            </span>position: 'left',</p>
-<p class="p1"><span class="Apple-converted-space">            </span>min: 4,</p>
-<p class="p1"><span class="Apple-converted-space">            </span>max: 10,</p>
-<p class="p1"><span class="Apple-converted-space">            </span>title: { display: true, text: 'ชั่วโมงนอน (ชม.)' },</p>
-<p class="p1"><span class="Apple-converted-space">            </span>grid: { color: '#f1f5f9' }</p>
-<p class="p1"><span class="Apple-converted-space">          </span>},</p>
-<p class="p1"><span class="Apple-converted-space">          </span>yWater: {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>type: 'linear',</p>
-<p class="p1"><span class="Apple-converted-space">            </span>display: true,</p>
-<p class="p1"><span class="Apple-converted-space">            </span>position: 'right',</p>
-<p class="p1"><span class="Apple-converted-space">            </span>min: 0,</p>
-<p class="p1"><span class="Apple-converted-space">            </span>max: 4,</p>
-<p class="p1"><span class="Apple-converted-space">            </span>title: { display: true, text: 'ปริมาณน้ำ (ลิตร)' },</p>
-<p class="p1"><span class="Apple-converted-space">            </span>grid: { drawOnChartArea: false }</p>
-<p class="p1"><span class="Apple-converted-space">          </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
-<p class="p1">&lt;/body&gt;</p>
-<p class="p1">&lt;/html&gt;</p>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>Dashboard สุขภาพส่วนตัว</h1>
+        <p>สรุปข้อมูลช่วงวันที่ 7 – 12 ก.ย. (บันทึกทั้งหมด 6 วัน)</p>
+      </div>
+      <div class="profile-badge">น้ำหนักปัจจุบัน: <strong>115 กก.</strong></div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-title">🏃‍♂️ จำนวนวันออกกำลังกาย</div>
+        <div class="kpi-value" style="color: var(--primary);">4 <span style="font-size:1rem;font-weight:400;">/ 6 วัน</span></div>
+        <div class="kpi-sub">เป้าหมายสัปดาห์ละ 5 วัน</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-title">⏱️ เวลาออกกำลังกายรวม</div>
+        <div class="kpi-value" style="color: var(--primary);">165 <span style="font-size:1rem;font-weight:400;">นาที</span></div>
+        <div class="kpi-sub"><span class="status-good">✓ ผ่านเกณฑ์</span> (ขั้นต่ำ 150 นาที)</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-title">😴 ชั่วโมงนอนเฉลี่ย</div>
+        <div class="kpi-value" style="color: var(--sleep);">7.03 <span style="font-size:1rem;font-weight:400;">ชม./วัน</span></div>
+        <div class="kpi-sub"><span class="status-good">✓ อยู่ในเกณฑ์</span> (7–9 ชม.)</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-title">💧 ปริมาณน้ำดื่มเฉลี่ย</div>
+        <div class="kpi-value" style="color: var(--water);">1.77 <span style="font-size:1rem;font-weight:400;">ลิตร/วัน</span></div>
+        <div class="kpi-sub"><span class="status-warn">! ควรดื่มเพิ่ม</span> (เกณฑ์ ~3.0+ ลิตร)</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">แนวโน้มชั่วโมงการนอนและปริมาณน้ำดื่ม</div>
+        <div class="legend">
+          <div class="legend-item">
+            <span class="legend-dot" style="background-color: #6366f1;"></span>
+            <span>ชั่วโมงนอน (ชม.)</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background-color: #0ea5e9;"></span>
+            <span>ปริมาณน้ำ (ลิตร)</span>
+          </div>
+        </div>
+      </div>
+      <div class="chart-wrapper">
+        <svg id="trendSvg" class="trend-chart" viewBox="0 0 800 300"></svg>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom: 16px;">รายการกิจกรรมประจำวัน</div>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>วันที่</th>
+              <th>กิจกรรมออกกำลังกาย</th>
+              <th>ระยะเวลา</th>
+              <th>การนอนหลับ</th>
+              <th>ดื่มน้ำ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>7 ก.ย.</strong> (จันทร์)</td>
+              <td><span class="badge badge-active">วิ่ง</span></td>
+              <td>30 นาที</td>
+              <td>7.2 ชม.</td>
+              <td>1.8 ลิตร</td>
+            </tr>
+            <tr>
+              <td><strong>8 ก.ย.</strong> (อังคาร)</td>
+              <td><span class="badge badge-active">ปั่นจักรยาน</span></td>
+              <td>45 นาที</td>
+              <td>6.5 ชม.</td>
+              <td>1.5 ลิตร</td>
+            </tr>
+            <tr>
+              <td><strong>9 ก.ย.</strong> (พุธ)</td>
+              <td><span class="badge badge-rest">พักผ่อน</span></td>
+              <td>0 นาที</td>
+              <td>6.5 ชม.</td>
+              <td>1.5 ลิตร</td>
+            </tr>
+            <tr>
+              <td><strong>10 ก.ย.</strong> (พฤหัสบดี)</td>
+              <td><span class="badge badge-rest">พักผ่อน</span></td>
+              <td>0 นาที</td>
+              <td>6.5 ชม.</td>
+              <td>1.8 ลิตร</td>
+            </tr>
+            <tr>
+              <td><strong>11 ก.ย.</strong> (ศุกร์)</td>
+              <td><span class="badge badge-active">ปั่นจักรยาน</span></td>
+              <td>45 นาที</td>
+              <td>8.0 ชม.</td>
+              <td>2.5 ลิตร</td>
+            </tr>
+            <tr>
+              <td><strong>12 ก.ย.</strong> (เสาร์)</td>
+              <td><span class="badge badge-active">ปั่นจักรยาน</span></td>
+              <td>45 นาที</td>
+              <td>7.5 ชม.</td>
+              <td>1.5 ลิตร</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <footer class="footer-note">
+      This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.
+    </footer>
+  </div>
+
+  <script>
+    (function renderChart() {
+      const svg = document.getElementById('trendSvg');
+      const ns = "http://www.w3.org/2000/svg";
+
+      const labels = ['7 ก.ย. (จ.)', '8 ก.ย. (อ.)', '9 ก.ย. (พ.)', '10 ก.ย. (พฤ.)', '11 ก.ย. (ศ.)', '12 ก.ย. (ส.)'];
+      const sleepData = [7.2, 6.5, 6.5, 6.5, 8.0, 7.5];
+      const waterData = [1.8, 1.5, 1.5, 1.8, 2.5, 1.5];
+
+      const padLeft = 65;
+      const padRight = 65;
+      const padTop = 30;
+      const padBottom = 45;
+      const width = 800 - padLeft - padRight;
+      const height = 300 - padTop - padBottom;
+
+      const sleepMin = 4, sleepMax = 10;
+      const waterMin = 0, waterMax = 4;
+
+      function createEl(tag, attrs) {
+        const el = document.createElementNS(ns, tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          el.setAttribute(k, v);
+        }
+        return el;
+      }
+
+      const steps = 4;
+      for (let i = 0; i <= steps; i++) {
+        const ratio = i / steps;
+        const y = padTop + height - ratio * height;
+
+        svg.appendChild(createEl('line', {
+          x1: padLeft, y1: y, x2: padLeft + width, y2: y,
+          stroke: '#e2e8f0', 'stroke-width': 1
+        }));
+
+        const sleepVal = (sleepMin + ratio * (sleepMax - sleepMin)).toFixed(1);
+        const leftLabel = createEl('text', {
+          x: padLeft - 10, y: y + 4,
+          'text-anchor': 'end', fill: '#6366f1', 'font-size': '12'
+        });
+        leftLabel.textContent = sleepVal + ' ชม.';
+        svg.appendChild(leftLabel);
+
+        const waterVal = (waterMin + ratio * (waterMax - waterMin)).toFixed(1);
+        const rightLabel = createEl('text', {
+          x: padLeft + width + 10, y: y + 4,
+          'text-anchor': 'start', fill: '#0ea5e9', 'font-size': '12'
+        });
+        rightLabel.textContent = waterVal + ' ล.';
+        svg.appendChild(rightLabel);
+      }
+
+      const xStep = width / (labels.length - 1);
+      const sleepPoints = [];
+      const waterPoints = [];
+
+      labels.forEach((label, i) => {
+        const x = padLeft + i * xStep;
+
+        const xText = createEl('text', {
+          x: x, y: padTop + height + 24,
+          'text-anchor': 'middle', fill: '#64748b', 'font-size': '12'
+        });
+        xText.textContent = label;
+        svg.appendChild(xText);
+
+        const ySleep = padTop + height - ((sleepData[i] - sleepMin) / (sleepMax - sleepMin)) * height;
+        sleepPoints.push({ x, y: ySleep, val: sleepData[i] });
+
+        const yWater = padTop + height - ((waterData[i] - waterMin) / (waterMax - waterMin)) * height;
+        waterPoints.push({ x, y: yWater, val: waterData[i] });
+      });
+
+      const sleepPathD = sleepPoints.map((p, idx) => (idx === 0 ? `M ${p.x} ${p.y}` : `L ${p.x} ${p.y}`)).join(' ');
+      const areaD = `${sleepPathD} L ${sleepPoints[sleepPoints.length - 1].x} ${padTop + height} L ${sleepPoints[0].x} ${padTop + height} Z`;
+      svg.appendChild(createEl('path', {
+        d: areaD, fill: 'rgba(99, 102, 241, 0.08)'
+      }));
+
+      svg.appendChild(createEl('path', {
+        d: sleepPathD, fill: 'none', stroke: '#6366f1', 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+      }));
+
+      const waterPathD = waterPoints.map((p, idx) => (idx === 0 ? `M ${p.x} ${p.y}` : `L ${p.x} ${p.y}`)).join(' ');
+      svg.appendChild(createEl('path', {
+        d: waterPathD, fill: 'none', stroke: '#0ea5e9', 'stroke-width': 3, 'stroke-dasharray': '6,5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+      }));
+
+      sleepPoints.forEach(p => {
+        svg.appendChild(createEl('circle', {
+          cx: p.x, cy: p.y, r: 5, fill: '#6366f1', stroke: '#ffffff', 'stroke-width': 2
+        }));
+        const txt = createEl('text', {
+          x: p.x, y: p.y - 10, 'text-anchor': 'middle', fill: '#4f46e5', 'font-size': '11', 'font-weight': '600'
+        });
+        txt.textContent = p.val;
+        svg.appendChild(txt);
+      });
+
+      waterPoints.forEach(p => {
+        svg.appendChild(createEl('circle', {
+          cx: p.x, cy: p.y, r: 5, fill: '#0ea5e9', stroke: '#ffffff', 'stroke-width': 2
+        }));
+        const txt = createEl('text', {
+          x: p.x, y: p.y + 18, 'text-anchor': 'middle', fill: '#0284c7', 'font-size': '11', 'font-weight': '600'
+        });
+        txt.textContent = p.val;
+        svg.appendChild(txt);
+      });
+    })();
+  </script>
 </body>
 </html>
