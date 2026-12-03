@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หน้าเว็บไซต์ของฉัน</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+        body {
+            background-color: #f4f7f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            background-color: #2563eb;
+            color: #ffffff;
+            padding: 2.5rem 1rem;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        .card h2 {
+            color: #1e40af;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 0.5rem;
+        }
+        .card p {
+            margin-bottom: 1rem;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #2563eb;
+            color: #ffffff;
+            padding: 0.7rem 1.4rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            transition: background-color 0.2s;
+        }
+        .btn:hover {
+            background-color: #1d4ed8;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        .feature-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        .feature-box h3 {
+            margin-bottom: 0.5rem;
+            color: #0f172a;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ยินดีต้อนรับสู่เว็บไซต์ของฉัน</h1>
+        <p>เทมเพลตไฟล์ HTML พื้นฐาน พร้อมใช้งานและแก้ไขได้ทันที</p>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>เกี่ยวกับหน้านี้</h2>
+            <p>นี่คือไฟล์ HTML ที่รวมโครงสร้างหน้าเว็บและการตกแต่ง (CSS) ไว้ในไฟล์เดียว คุณสามารถเปิดดูผ่านเว็บเบราว์เซอร์ได้ทันที หรือเปิดด้วยโปรแกรมแก้ไขข้อความ (เช่น Notepad, VS Code) เพื่อปรับเปลี่ยนข้อความและสีสันตามต้องการ</p>
+            <button class="btn" onclick="alert('ปุ่มทำงานปกติ! คุณสามารถเปลี่ยนคำสั่งตรงนี้ได้')">คลิกเพื่อทดสอบปุ่ม</button>
+        </section>
+
+        <section class="card">
+            <h2>ส่วนแสดงข้อมูล / บริการ</h2>
+            <div class="grid">
+                <div class="feature-box">
+                    <h3>หัวข้อที่ 1</h3>
+                    <p>ใส่คำอธิบายรายละเอียดสินค้า บริการ หรือข้อมูลสำคัญของคุณในส่วนนี้</p>
+                </div>
+                <div class="feature-box">
+                    <h3>หัวข้อที่ 2</h3>
+                    <p>รองรับการแสดงผลทั้งบนหน้าจอคอมพิวเตอร์และโทรศัพท์มือถือ (Responsive)</p>
+                </div>
+                <div class="feature-box">
+                    <h3>หัวข้อที่ 3</h3>
+                    <p>สามารถเพิ่มรูปภาพ ลิงก์ หรือแบบฟอร์มติดต่อเพิ่มเติมได้ง่ายๆ</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 ชื่อเว็บไซต์ของคุณ. สงวนลิขสิทธิ์.</p>
+    </footer>
+
+</body>
+</html>
